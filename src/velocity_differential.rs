@@ -31,16 +31,12 @@
 //! rotation and [`TracksVelocity::angular_velocity`] reports in that frame, and
 //! it matches the SI convention a vmplib profile's `angular_velocity` uses.
 //!
-//! evian itself is not consistent about this, so it is worth knowing which of
-//! its motions agree. `Basic::drive_distance`, `Basic::drive_distance_at_heading`,
-//! `Basic::turn_to_heading`, and `Seeking::move_to_point` all sign their angular
-//! output counterclockwise-positive and work correctly here.
-//! `Basic::turn_to_point` and `Seeking::boomerang` sign theirs the other way
-//! (they feed `AngularPid` a negated error against a zero setpoint, which lands
-//! on `heading - target` rather than `target - heading`) and will turn away from
-//! their target with this model. No convention satisfies both halves; this one
-//! satisfies the motions `main.rs` actually calls, plus the tracking system, plus
-//! the profile format. Fixing the other two belongs upstream in the evian fork.
+//! All of the fork's motions agree with it: `Basic::drive_distance`,
+//! `Basic::drive_distance_at_heading`, `Basic::turn_to_heading`,
+//! `Basic::turn_to_point`, `Seeking::move_to_point`, and `Seeking::boomerang`
+//! sign their angular output counterclockwise-positive and work correctly here.
+//! (`turn_to_point` and `boomerang` used to land on `heading - target` and turn
+//! away from their target; the fork's `integration` branch fixed that.)
 //!
 //! Note that evian's blanket `impl<T: Tank> Arcade for T` is clockwise-positive,
 //! so a drivetrain built on the stock `Differential` behaves the opposite way.
@@ -51,9 +47,9 @@
 //! [`TracksVelocity::angular_velocity`]: evian::tracking::TracksVelocity::angular_velocity
 //!
 //! The inner loop regulates each wheel's angular velocity in **radians / second**
-//! — hence a plain `Pid` over `f64` rather than an `AngularPid`, whose `±π` error
-//! wrapping is correct for a heading but nonsense for a velocity. `throttle` is in
-//! inches / second, `steer` in radians / second, and lengths in inches.
+//! with a `Pid` that should be in `PidMode::Velocity`: a velocity error's sign
+//! flips constantly while tracking, so position mode's overshoot reset would keep
+//! wiping the integral. `throttle` is in inches / second, `steer` in radians / second, and lengths in inches.
 
 use std::{
     cell::RefCell,

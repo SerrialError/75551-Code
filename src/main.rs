@@ -4,7 +4,7 @@ use evian::prelude::*;
 use vexide::prelude::*;
 
 use evian::{
-    control::loops::{AngularPid, MotorFeedforward, Pid},
+    control::loops::{MotorFeedforward, Pid, PidMode},
     drivetrain::model::Arcade,
     motion::{Basic, Seeking},
     tracking::wheeled::{TrackingWheel, WheeledTracking},
@@ -52,7 +52,7 @@ impl Robot {
     // TODO: tune the outer linear position PID (kp, ki, kd) for this robot.
     const LINEAR_PID: Pid = Pid::new(0.0, 0.0, 0.0, None);
     // TODO: tune the outer angular (heading) PID (kp, ki, kd) for this robot.
-    const ANGULAR_PID: AngularPid = AngularPid::new(0.0, 0.0, 0.0, None);
+    const ANGULAR_PID: Pid = Pid::new(0.0, 0.0, 0.0, None);
     // TODO: set the linear settling tolerances — error (inches), velocity
     // (in/s), and settle duration.
     const LINEAR_TOLERANCES: Tolerances = Tolerances::new()
@@ -212,8 +212,15 @@ async fn main(peripherals: Peripherals) {
                 VelocityDifferentialConfig {
                     left_velocity_feedforward: Some(MotorFeedforward::new(0.0, 0.0, 0.0)),
                     right_velocity_feedforward: Some(MotorFeedforward::new(0.0, 0.0, 0.0)),
-                    left_velocity_feedback: Some(Pid::new(0.0, 0.0, 0.0, None)),
-                    right_velocity_feedback: Some(Pid::new(0.0, 0.0, 0.0, None)),
+                    // Velocity mode: the error sign flips constantly while
+                    // tracking, which would keep resetting a position-mode
+                    // integral.
+                    left_velocity_feedback: Some(
+                        Pid::new(0.0, 0.0, 0.0, None).with_mode(PidMode::Velocity),
+                    ),
+                    right_velocity_feedback: Some(
+                        Pid::new(0.0, 0.0, 0.0, None).with_mode(PidMode::Velocity),
+                    ),
                     wheel_diameter: 3.25,
                     track_width: 10.297218,
                     max_velocity: 0.0,
