@@ -1,0 +1,51 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# On a PR, a force-push while a run is in flight should cancel the stale run.
+# Pushes to main queue instead, so each commit gets a result.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: PROS build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Builds inside the project's devenv shell so CI uses the same pinned
+      # arm-none-eabi toolchain and pros-cli as a developer's machine.
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+            extra-substituters = https://devenv.cachix.org https://nix-community.cachix.org
+            extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+
+      - name: Install devenv
+        run: nix profile install nixpkgs#devenv
+
+      - name: Show toolchain
+        run: devenv shell -- bash -c 'arm-none-eabi-gcc --version | head -1 && pros --version'
+
+      - name: Build
+        run: devenv shell -- make -j"$(nproc)"
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: pros-bin
+          path: |
+            bin/cold.package.bin
+            bin/hot.package.bin
+          if-no-files-found: error

@@ -10,7 +10,7 @@ let
   # separate lib output), hence the explicit --resource-dir.
   clangd-pros = pkgs.writeShellScriptBin "clangd" ''
     exec ${lib.getExe' pkgs.llvmPackages.clang-unwrapped "clangd"} \
-      --query-driver='/run/current-system/sw/bin/arm-none-eabi-*' \
+      --query-driver='/nix/store/*-gcc-arm-embedded-*/bin/arm-none-eabi-*,/run/current-system/sw/bin/arm-none-eabi-*' \
       --resource-dir='${lib.getLib pkgs.llvmPackages.clang-unwrapped}/lib/clang/${lib.versions.major pkgs.llvmPackages.clang-unwrapped.version}' \
       "$@"
   '';
@@ -52,6 +52,10 @@ in
     pros-cli
     clangd-pros
     pkgs.gcc
+    # ARM cross toolchain, so CI and every dev shell build with the same
+    # pinned compiler instead of whatever the host system provides.
+    pkgs.gcc-arm-embedded
+    pkgs.gnumake
     pkgs.python3
   ];
 
