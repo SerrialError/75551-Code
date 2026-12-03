@@ -3,6 +3,10 @@
 
 #include "api.h"
 
+#include <array>
+#include <functional>
+#include <variant>
+
 template<typename T>
 struct rollers {
     T front;
