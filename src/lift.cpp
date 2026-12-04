@@ -1,7 +1,6 @@
 #include "lift.hpp"
 
 #include <algorithm>
-#include <cmath>
 #include <vector>
 
 Lift::Lift(std::initializer_list<std::int8_t> ports, pros::MotorGears gearset)
@@ -19,19 +18,18 @@ void Lift::initialize() {
 
 void Lift::target_set(double degrees) {
   std::lock_guard<pros::Mutex> lock(mutex);
-  manual = false;
   pid.target_set(std::clamp(degrees, min_position, max_position));
 }
 
 double Lift::target_get() { return pid.target_get(); }
 
-void Lift::preset_set(Preset preset) { target_set(preset_positions[static_cast<std::size_t>(preset)]); }
+void Lift::preset_set(Preset preset) { preset_index_set(static_cast<std::size_t>(preset)); }
 
 double Lift::position_get() const { return motors.get_position(); }
 
 void Lift::reset_position() {
   motors.tare_position_all();
-  target_set(0.0);
+  preset_index_set(0);
 }
 
 void Lift::wait() {
@@ -43,35 +41,21 @@ void Lift::wait() {
   while (pid.exit_condition(sensors) == ez::RUNNING) pros::delay(ez::util::DELAY_TIME);
 }
 
-std::size_t Lift::nearest_preset_index() const {
-  double pos = position_get();
-  std::size_t best = 0;
-  for (std::size_t i = 1; i < preset_positions.size(); i++)
-    if (std::abs(preset_positions[i] - pos) < std::abs(preset_positions[best] - pos)) best = i;
-  return best;
+void Lift::opcontrol() {
+  std::size_t last = preset_positions.size() - 1;
+  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1))
+    preset_index_set(std::min(preset_index + 1, last));
+  else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2))
+    preset_index_set(preset_index > 0 ? preset_index - 1 : 0);
+  else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1))
+    preset_index_set(last);
+  else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2))
+    preset_index_set(0);
 }
 
-void Lift::opcontrol() {
-  bool up = master.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
-  bool down = master.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
-
-  if (up || down) {
-    std::lock_guard<pros::Mutex> lock(mutex);
-    manual = true;
-    manual_power = up ? manual_speed : -manual_speed;
-    return;
-  }
-  if (manual) target_set(position_get());  // Released: hold where it stopped
-
-  if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-    std::size_t i = nearest_preset_index();
-    if (preset_positions[i] <= position_get() && i + 1 < preset_positions.size()) i++;
-    target_set(preset_positions[i]);
-  } else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-    std::size_t i = nearest_preset_index();
-    if (preset_positions[i] >= position_get() && i > 0) i--;
-    target_set(preset_positions[i]);
-  }
+void Lift::preset_index_set(std::size_t index) {
+  preset_index = index;
+  target_set(preset_positions[index]);
 }
 
 void Lift::task_fn() {
@@ -80,13 +64,7 @@ void Lift::task_fn() {
     int power;
     {
       std::lock_guard<pros::Mutex> lock(mutex);
-      if (manual) {
-        // Stop at the soft limits even while a button is held
-        bool at_limit = (manual_power > 0 && pos >= max_position) || (manual_power < 0 && pos <= min_position);
-        power = at_limit ? 0 : manual_power;
-      } else {
-        power = static_cast<int>(std::clamp(pid.compute(pos), -127.0, 127.0));
-      }
+      power = static_cast<int>(std::clamp(pid.compute(pos), -127.0, 127.0));
     }
     motors.move(power);
     pros::delay(ez::util::DELAY_TIME);

@@ -263,7 +263,7 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
-    lift.opcontrol();  // L1/L2 manual, R1/R2 step through presets
+    lift.opcontrol();  // R1/R2 one preset up/down, L1/L2 all the way up/down
     claw.opcontrol();  // B toggles open/closed
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
