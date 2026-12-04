@@ -40,6 +40,7 @@ class Lift {
    * Driver controls, call every opcontrol loop:
    *  - R1 / R2: one preset up / down
    *  - L1 / L2: all the way up / down
+   *  - UP / DOWN held: manual up / down (holds where released)
    */
   void opcontrol();
 
@@ -47,14 +48,15 @@ class Lift {
   std::array<double, 3> preset_positions = {0.0, 300.0, 600.0};
   double min_position = 0.0;
   double max_position = 650.0;
+  int manual_speed = 127;  // -127..127 while UP / DOWN is held
 
  private:
   void task_fn();
-  void preset_index_set(std::size_t index);
 
   pros::MotorGroup motors;
   ez::PID pid;
-  std::size_t preset_index = 0;
+  bool manual = false;
+  int manual_power = 0;
   pros::Mutex mutex;
   pros::Task* task = nullptr;
 };
