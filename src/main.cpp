@@ -7,7 +7,7 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-15, -14},     // Left Chassis Ports (negative port will reverse it!)
+    {-5, -14},     // Left Chassis Ports (negative port will reverse it!)
     {9, 16},  // Right Chassis Ports (negative port will reverse it!)
 
     18,      // IMU Port
@@ -265,7 +265,7 @@ void opcontrol() {
 
     lift.opcontrol();  // L1/L2 manual, R1/R2 step through presets
     claw.opcontrol();  // B toggles open/closed
-    
+
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }

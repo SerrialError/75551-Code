@@ -8,4 +8,4 @@
 extern Drive chassis;
 inline Lift lift({11, -20}, pros::MotorGears::red);
 
-inline Claw claw(8, pros::MotorGears::green);
+inline Claw claw(10, pros::MotorGears::green);
