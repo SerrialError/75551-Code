@@ -57,23 +57,8 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      // {"Turn\n\nTurn 3 times.", turn_example},
-      // {"Drive\n\nDrive forward and come back", drive_example},
-      {"Right Long Low", right_long_low},
-      {"Full Skills route 1 clear", skills_all_match_loader_park_control_zone},
-      {"Move for AWP", move_slight},
-      {"Left Large Long Rush", left_large_long_rush},
-      {"Left Long Rush", left_long_rush},
-      {"Full Skills", all_skills},
-      {"Left Long Midlle", left_long_middle},
-      {"Right Large Long Rush", right_large_long_rush},
-      {"Left Large Long Rush", left_large_long_rush},
-      {"Right Long Middle", right_long_middle},
-      {"Right Long Rush", right_long_rush},
-      {"Full Skills and mid", skills_and_mid},
-
-      {"Right Small Long Middle", right_small_long_middle},
-
+      {"Drive\n\nDrive forward and come back", drive_example},
+      {"Turn\n\nTurn 3 times.", turn_example},
 
 
       // {"Measure IMU Offset.", measure_imu_offset},
@@ -97,6 +82,7 @@ void initialize() {
 
   // Initialize chassis and auton selector
   chassis.initialize();
+  lift.initialize();
   chassis.opcontrol_curve_default_set(2);
   chassis.opcontrol_drive_activebrake_set(0.6);
   chassis.opcontrol_joystick_practicemode_toggle(false);
@@ -275,39 +261,9 @@ void opcontrol() {
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-	    Intake.intakeState = topScore;
-	  }
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-	    Intake.intakeState = midScore;	
-	  }
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-	    Intake.intakeState = bottomScore; 			
-	  }
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-	    Intake.intakeState = intakeOnly;
-	  }
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
-	    Intake.intakeState = intakeOff; 			
-	  }
-		if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-			match_loader.extend();
-	  }
-		if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
-      match_loader.retract();
-	  }
-		if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-			wings.toggle();
-	  }
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
-      if (Intake.backStageSpeed == 1.0) {
-        Intake.backStageSpeed = 0.5;
-      }
-      else {
-        Intake.backStageSpeed = 1.0;
-      }
-	  }
-	 	Intake.update_intake_state();
+
+    lift.opcontrol();  // L1/L2 manual, R1/R2 step through presets
+
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
