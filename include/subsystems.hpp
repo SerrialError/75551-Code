@@ -2,10 +2,10 @@
 
 #include "EZ-Template/api.hpp"
 #include "api.h"
+#include "claw.hpp"
 #include "lift.hpp"
 
 extern Drive chassis;
+inline Lift lift({11, -20}, pros::MotorGears::red);
 
-// TODO: set the real lift ports (negative reverses) and cartridge.
-// Positive motor direction must raise the lift.
-inline Lift lift({11, -20}, pros::MotorGears::green);
+inline Claw claw(8, pros::MotorGears::green);

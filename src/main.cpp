@@ -83,6 +83,7 @@ void initialize() {
   // Initialize chassis and auton selector
   chassis.initialize();
   lift.initialize();
+  claw.initialize();
   chassis.opcontrol_curve_default_set(2);
   chassis.opcontrol_drive_activebrake_set(0.6);
   chassis.opcontrol_joystick_practicemode_toggle(false);
@@ -263,7 +264,8 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     lift.opcontrol();  // L1/L2 manual, R1/R2 step through presets
-
+    claw.opcontrol();  // B toggles open/closed
+    
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
