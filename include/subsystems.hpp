@@ -8,4 +8,4 @@ extern Drive chassis;
 
 // TODO: set the real lift ports (negative reverses) and cartridge.
 // Positive motor direction must raise the lift.
-inline Lift lift({4, -14}, pros::MotorGears::green);
+inline Lift lift({11, -20}, pros::MotorGears::green);

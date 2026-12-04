@@ -7,10 +7,10 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-15, -11, -5},     // Left Chassis Ports (negative port will reverse it!)
-    {2, 6, 3},  // Right Chassis Ports (negative port will reverse it!)
+    {-15, -14},     // Left Chassis Ports (negative port will reverse it!)
+    {9, 16},  // Right Chassis Ports (negative port will reverse it!)
 
-    12,      // IMU Port
+    18,      // IMU Port
     2.75,  // Wheel Diameter
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
