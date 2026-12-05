@@ -1,0 +1,11 @@
+# Neovim (and most editors) apply this automatically. Matches .clang-format.
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+
+# make requires real tabs in recipes
+[{Makefile,*.mk}]
+indent_style = tab

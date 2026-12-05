@@ -1,5 +1,7 @@
 #pragma once
 
+const int SKILLS_DRIVE_SPEED = 75;
+const int SKILLS_TURN_SPEED = 65;
 const int DRIVE_SPEED = 92;
 const int TURN_SPEED = 90;
 const int SWING_SPEED = 70;
@@ -21,3 +23,8 @@ void odom_boomerang_example();
 void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
+
+// custom autons
+void move_slight();
+void nothing();
+void toggle_manipulate();

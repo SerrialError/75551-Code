@@ -57,6 +57,9 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+      {"Toggle Manipulate\n\nBack up, lift up, drive forward, back, forward", toggle_manipulate},
+      {"Move Slight\n\nDrive forward a little (AWP)", move_slight},
+      {"Nothing\n\nDo nothing", nothing},
       {"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
 

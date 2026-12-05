@@ -58,11 +58,13 @@ void Lift::opcontrol() {
   // Presets step from the current target, so they still work after manual moves
   double target = target_get();
   if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+    // up 1
     double next = preset_positions.back();
     for (double p : preset_positions)
       if (p > target + 1.0) { next = p; break; }
     target_set(next);
   } else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
+    // down 1
     double next = preset_positions.front();
     for (double p : preset_positions)
       if (p < target - 1.0) next = p;
