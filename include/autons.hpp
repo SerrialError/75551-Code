@@ -3,8 +3,6 @@
 const int SKILLS_DRIVE_SPEED = 75;
 const int SKILLS_TURN_SPEED = 65;
 const int DRIVE_SPEED = 92;
-const int PARK_SPEED = 95;
-const int LOAD_SPEED = 65;
 const int TURN_SPEED = 90;
 const int SWING_SPEED = 70;
 
@@ -25,24 +23,8 @@ void odom_boomerang_example();
 void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
+
 // custom autons
-
-// skills
-void skills_all_match_loader_park_control_zone();
-void skills_and_mid();
-void all_skills();
-
-// matches
-void left_long_rush();
-void left_large_long_rush();
-void left_long_middle();
-void left_awp();
-void left_large_awp();
-void right_small_long_middle();
-void right_long_middle();
-void right_small_awp();
-void right_large_awp();
-void right_long_low();
-void right_long_rush();
-void right_large_long_rush();
 void move_slight();
+void nothing();
+void toggle_manipulate();

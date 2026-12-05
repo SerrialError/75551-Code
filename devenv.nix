@@ -15,6 +15,20 @@ let
       "$@"
   '';
 
+  # Needed by `pros build-compile-commands` (imports libscanbuild). Not in
+  # nixpkgs; pinned to the version pros-cli's requirements.txt asks for.
+  scan-build = pkgs.python3Packages.buildPythonPackage rec {
+    pname = "scan-build";
+    version = "2.0.13";
+    format = "setuptools";
+    src = pkgs.fetchPypi {
+      inherit pname version;
+      hash = "sha256-kwy1jMwM1GRVNOu0HfI7uXZsl8Smb59cb6n/eEOjkfw=";
+    };
+    nativeBuildInputs = [ pkgs.python3Packages.setuptools ];
+    doCheck = false;
+  };
+
   pros-cli = pkgs.python3Packages.buildPythonApplication rec {
     pname = "pros-cli";
     version = builtins.replaceStrings [ "\n" " " ] [ "" "" ]
@@ -30,7 +44,7 @@ let
     propagatedBuildInputs = with pkgs.python3Packages; [
       jsonpickle pyserial tabulate cobs click rich-click cachetools
       requests-futures semantic-version colorama pyzmq sentry-sdk pypng
-    ];
+    ] ++ [ scan-build ];
 
     src = inputs.pros-cli-src;
 
@@ -61,5 +75,10 @@ in
 
   enterShell = ''
     echo "PROS dev environment ready ($(pros --version 2>/dev/null || echo 'pros not found'))"
+    # clangd can't resolve any includes without this (it's gitignored)
+    if [ ! -f compile_commands.json ]; then
+      echo "compile_commands.json missing, editor diagnostics will be broken. Generate it with:"
+      echo "  make clean && pros build-compile-commands"
+    fi
   '';
 }

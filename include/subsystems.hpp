@@ -1,20 +1,11 @@
 #pragma once
 
 #include "EZ-Template/api.hpp"
-#include "intake.hpp"
 #include "api.h"
+#include "claw.hpp"
+#include "lift.hpp"
 
 extern Drive chassis;
+inline Lift lift({11, -20}, pros::MotorGears::red);
 
-inline pros::adi::Pneumatics match_loader ('h', false, false);
-inline pros::adi::Pneumatics wings ('f', false, false);
-inline pros::adi::Pneumatics two_state_system ('b', false, false);
-inline pros::Motor front(-4, pros::v5::MotorGears::blue);
-inline pros::Motor back(14, pros::v5::MotorGears::blue);
-
-inline const rollers<std::reference_wrapper<pros::Motor>> intakeMotors{
-	std::ref(front),
-	std::ref(back)
-};
-
-inline intake Intake(intakeMotors);
+inline Claw claw(10, pros::MotorGears::green);
