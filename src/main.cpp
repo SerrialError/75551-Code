@@ -57,6 +57,7 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+      // AI credit: these three selector entries were added by Claude Opus 5.5 (PR #21, cadde1a).
       {"Toggle Manipulate\n\nBack up, lift up, drive forward, back, forward", toggle_manipulate},
       {"Nothing\n\nDo nothing", nothing},
       {"Move Slight\n\nDrive forward a little (AWP)", move_slight},
@@ -85,6 +86,7 @@ void initialize() {
 
   // Initialize chassis and auton selector
   chassis.initialize();
+  // AI credit: lift and claw setup added by Claude Opus 5.5 (PR #21, 94457ff, ff21733).
   lift.initialize();
   claw.initialize();
   chassis.opcontrol_curve_default_set(2);
@@ -266,7 +268,8 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
-    lift.opcontrol();  // R1/R2 one preset up/down, L1/L2 all the way up/down, UP/DOWN manual
+    // AI credit: lift and claw driver control added by Claude Opus 5.5 (PR #21).
+    lift.opcontrol();  // R2/L2 one preset up/down, R1/L1 all the way up/down, UP/DOWN manual
     claw.opcontrol();  // B toggles open/closed
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME

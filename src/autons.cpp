@@ -1,3 +1,8 @@
+// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+// written by Claude Opus 5.5 (Anthropic) in T3 Code, Dec 2026, and edited by a
+// student before it was committed (cadde1a, PR #21). move_slight() and nothing()
+// bring back the team's earlier autons; toggle_manipulate() is new.
+
 #include "main.h"
 
 void move_slight() {
