@@ -269,7 +269,7 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     // AI credit: lift and claw driver control added by Claude Opus 5.5 (PR #21).
-    lift.opcontrol();  // R1/R2 one preset up/down, L1/L2 all the way up/down, UP/DOWN manual
+    lift.opcontrol();  // R2/L2 one preset up/down, R1/L1 all the way up/down, UP/DOWN manual
     claw.opcontrol();  // B toggles open/closed
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME

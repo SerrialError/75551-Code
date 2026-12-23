@@ -43,8 +43,8 @@ class Lift {
 
   /**
    * Driver controls, call every opcontrol loop:
-   *  - R1 / R2: one preset up / down
-   *  - L1 / L2: all the way up / down
+   *  - R2 / L2: one preset up / down
+   *  - R1 / L1: all the way up / down
    *  - UP / DOWN held: manual up / down (holds where released)
    */
   void opcontrol();
