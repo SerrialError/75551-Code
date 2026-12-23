@@ -1,3 +1,16 @@
+// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+// this whole file was written by AI in T3 Code.
+//  - Claude Opus 4.8: the original staircase collector, SysIdConfig, Step,
+//    run_step() and Desmos output (commit 7899150, Sept 2026); interleaving
+//    fwd/rev per level and the 1000 ms hold (5591971); raw vs. estimated omega
+//    (PR #16, 2a716b8).
+//  - Claude Opus 5: moved formatting onto the shared desmos module (PR #20,
+//    7cb7497).
+//  - Claude Opus 5.5: MotorGroup and collect() for any number of groups,
+//    desmos_blocks(), settled_omega(), estimated_omega(), set_all(),
+//    mean_raw_omega() (0eb2975), list-length headers (0d62464), paced dumps
+//    (c57e808), and the combined-list Desmos template (6d17072), Sept 2026.
+
 //! On-robot system-identification data collector for motor feedforward
 //! constants (`Ks`, `Kv`, `Ka`).
 //!

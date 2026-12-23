@@ -1,3 +1,7 @@
+// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+// written by Claude Opus 4.8 (Anthropic) in T3 Code, Sept 2026, in PR #16
+// (commit 2a716b8). Claude Opus 5.5 changed a few lines in commit 6d17072.
+
 //! A sylib-style motor velocity estimator.
 //!
 //! V5 Smart motors report an internally-estimated velocity ([`Motor::velocity`]),

@@ -1,3 +1,8 @@
+// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+// written by Claude Opus 4.8 (Anthropic) in T3 Code, Sept 2026: the tracker in
+// PR #16 (commit 2a716b8), and live_rpm_sum / wheel_omega_from_rpm moved here
+// in commit 30ea535. A student removed the direction-probe code (fa6e26d).
+
 //! Background velocity tracking for a group of drive motors.
 //!
 //! [`MotorVelocityTracker`] owns one

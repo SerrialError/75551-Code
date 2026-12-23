@@ -1,3 +1,6 @@
+# AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+# this file was written by Claude Opus 4.8 (Anthropic), Aug 2026 (commit 3951be9).
+
 [toolchain]
 # Pinned to match the vexide-template (vexide 0.8.0) toolchain.
 # The vexide target ships no prebuilt std, so rust-src is required for build-std.

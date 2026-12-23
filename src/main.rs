@@ -1,3 +1,8 @@
+// AI credit (GRSF Student-Centered Policy): this file mixes student and AI code.
+// The base Robot / Compete / tracking setup and the ports and drivetrain constants
+// are student-written. Blocks written by a generative AI tool (Claude, by
+// Anthropic, in T3 Code) are marked below with "AI credit".
+
 use std::{cell::RefCell, rc::Rc, time::Duration};
 
 use evian::prelude::*;
@@ -10,6 +15,8 @@ use evian::{
     tracking::wheeled::{TrackingWheel, WheeledTracking},
 };
 
+// AI credit: module wiring added alongside each AI-written module (Claude Opus
+// 4.8, 5 and 5.5; see each module's header).
 mod desmos;
 mod filters;
 mod motor_velocity;
@@ -27,6 +34,8 @@ use velocity_differential::{MotorGroupVelocity, VelocityDifferential, VelocityDi
 mod sysid;
 use sysid::{MotorGroup, SysIdConfig};
 
+// AI credit: RUN_SYSID written by Claude Opus 4.8 (7899150); docs updated by
+// Claude Opus 5.5 (6d17072).
 /// Set to `true` to run the feedforward system-identification collector
 /// (`sysid::collect`) instead of the normal competition code. It drives a
 /// forward-then-reverse voltage staircase and, when done, prints the data as
@@ -34,6 +43,7 @@ use sysid::{MotorGroup, SysIdConfig};
 /// fit `Ks`, `Kv`, and `Ka` (see `sysid.rs`). Flip back to `false` afterwards.
 const RUN_SYSID: bool = true;
 
+// AI credit: LOG_PROFILE written by Claude Opus 5 (PR #20, 7cb7497).
 /// Set to `true` to log the motion-profile replay in autonomous. The robot
 /// drives the same path either way; the logged run additionally samples the
 /// tracking system's measured linear and angular velocity every tick and, once
@@ -49,6 +59,9 @@ struct Robot {
 }
 
 impl Robot {
+    // AI credit: the TODO notes and zeroed placeholder values in this impl were
+    // written by Claude Opus 4.8 (PR #16, 2a716b8); MAX_LINEAR_VELOCITY and
+    // MAX_ANGULAR_VELOCITY by Claude Opus 4.8 (de883b6).
     // TODO: tune the outer linear position PID (kp, ki, kd) for this robot.
     const LINEAR_PID: Pid = Pid::new(0.0, 0.0, 0.0, None);
     // TODO: tune the outer angular (heading) PID (kp, ki, kd) for this robot.
@@ -91,6 +104,7 @@ impl Compete for Robot {
             timeout: Some(Duration::from_secs(10)),
         };
 
+        // AI credit: placeholder values and this TODO by Claude Opus 4.8 (2a716b8).
         // TODO: this is a placeholder demonstration path — replace it with the
         // real autonomous routine. Every distance (inches), heading, point, and
         // per-call override below is zeroed and needs to be set.
@@ -111,6 +125,8 @@ impl Compete for Robot {
             .with_linear_error_tolerance(0.0)
             .await;
 
+        // AI credit: motion-profile replay written by Claude Opus 5 (PR #17 28e2015,
+        // PR #20 7cb7497).
         // Replay a vmplib motion profile. `profiles::example` is placeholder
         // data; point this at the module generated for the real path.
         //
@@ -130,6 +146,8 @@ impl Compete for Robot {
         loop {
             let state = self.controller.state().unwrap_or_default();
 
+            // AI credit: velocity-based arcade teleop by Claude Opus 4.8 (de883b6);
+            // steer sign fix by Claude Opus 5 (PR #17, 28e2015).
             // Sticks scale to a target velocity, driven through the same
             // cascade as autonomous.
             //
@@ -163,12 +181,15 @@ async fn main(peripherals: Peripherals) {
         Motor::new(peripherals.port_19, Gearset::Blue, Direction::Forward),
     ];
 
+    // AI credit: shared motor ownership written by Claude Opus 4.8 (PR #16, 2a716b8).
     // Shared ownership of each side's motors: the sysid collector and the
     // drivetrain's background velocity trackers both drive these through the
     // same `Rc<RefCell<..>>`.
     let left: Rc<RefCell<dyn AsMut<[Motor]>>> = Rc::new(RefCell::new(left_motors));
     let right: Rc<RefCell<dyn AsMut<[Motor]>>> = Rc::new(RefCell::new(right_motors));
 
+    // AI credit: sysid wiring written by Claude Opus 4.8 (7899150); motor groups by
+    // Claude Opus 5.5 (0eb2975). The gear_ratio value is student-set.
     // System-identification collector: raw-voltage staircase, no drivetrain
     // model or IMU needed. Runs to completion, prints Desmos lists, then exits.
     if RUN_SYSID {
@@ -199,6 +220,9 @@ async fn main(peripherals: Peripherals) {
 
     Robot {
         drivetrain: Drivetrain::new(
+            // AI credit: VelocityDifferential setup written by Claude Opus 4.8 (de883b6,
+            // 2a716b8); PidMode::Velocity feedback by Claude Opus 5.5 (f26469c).
+            // The wheel_diameter, track_width and gear ratio values are student-set.
             VelocityDifferential::new(
                 left.clone(),
                 right.clone(),
