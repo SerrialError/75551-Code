@@ -1,3 +1,6 @@
+# AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+# this file was written by Claude Opus 5.5 (Anthropic) in T3 Code, Dec 2026 (PR #21).
+
 # Neovim (and most editors) apply this automatically. Matches .clang-format.
 root = true
 

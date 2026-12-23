@@ -1,3 +1,9 @@
+// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+// written by Claude Opus 5.5 (Anthropic) in T3 Code, Dec 2026, in PR #21: the PID
+// lift (94457ff), preset-only controls (49fb988) and manual UP/DOWN control
+// (1e832c6). A student remapped the buttons (204ce39) and added the up/down
+// comments (cadde1a).
+
 #include "lift.hpp"
 
 #include <algorithm>

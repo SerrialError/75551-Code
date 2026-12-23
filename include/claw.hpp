@@ -1,3 +1,7 @@
+// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
+// written by Claude Opus 5.5 (Anthropic) in T3 Code, Dec 2026, in PR #21
+// (ff21733, 8247d56).
+
 #pragma once
 
 #include <atomic>
