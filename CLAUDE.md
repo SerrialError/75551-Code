@@ -1,5 +1,8 @@
+<!-- Note: AI credit in part written by Claude Opus 5.5 in 
+     PR #22: the PROS version (4.2.2 -> 4.2.3) and liblvgl 9.2.0 -->
+
 This is a project made for a V5RC Robot for the team 75551A under GRSF (global robotics and science foundation) https://library.globalrobotics.org/hc/en-us/categories/51338081311764-General
-It uses the PROS Runtime v4.2.2: https://github.com/purduesigbots/pros with documentation found here https://purduesigbots.github.io/pros-doxygen-docs/api.html
+It uses the PROS Runtime v4.2.3 (with liblvgl 9.2.0): https://github.com/purduesigbots/pros with documentation found here https://purduesigbots.github.io/pros-doxygen-docs/api.html
 This project also uses ez-template 4.0.0-beta.7 https://github.com/EZ-Robotics/EZ-Template with the documentation found here https://ez-robotics.github.io/EZ-Template/next/category/docs (ensure you are on the correct version for the documentation)
 There are also tutorials for EZ-Template which I highly recommend https://ez-robotics.github.io/EZ-Template/next/category/tutorials
 

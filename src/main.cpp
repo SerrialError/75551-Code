@@ -1,3 +1,7 @@
+// Note: AI credit in part written by Claude Opus 5.5 in 
+// PR #21: the auton selector entries (cadde1a), lift and claw setup (94457ff, ff21733) and driver controls
+// PR #22 (EZ-Template 4.0.0-beta.7 upgrade): ez::util:: names and the Toggle Manipulate selector text
+
 #include "main.h"
 /////
 // For installation, upgrading, documentations, and tutorials, check out our website!
@@ -49,8 +53,7 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      // AI credit: these three selector entries were added by Claude Opus 5.5 (PR #21, cadde1a).
-      {"Toggle Manipulate\n\nBack up, lift up, drive forward, back, forward", toggle_manipulate},
+      {"Toggle Manipulate\n\nDrive forward, turn, lift to mid, drive forward, lower, open claw", toggle_manipulate},
       {"Nothing\n\nDo nothing", nothing},
       {"Move Slight\n\nDrive forward a little (AWP)", move_slight},
       // {"Drive\n\nDrive forward and come back", drive_example},
@@ -78,7 +81,6 @@ void initialize() {
 
   // Initialize chassis and auton selector
   chassis.initialize();
-  // AI credit: lift and claw setup added by Claude Opus 5.5 (PR #21, 94457ff, ff21733).
   lift.initialize();
   claw.initialize();
   chassis.opcontrol_curve_default_set(2);
@@ -151,8 +153,8 @@ void screen_print_tracker(ez::tracking_wheel *tracker, std::string name, int lin
   std::string tracker_value = "", tracker_width = "";
   // Check if the tracker exists
   if (tracker != nullptr) {
-    tracker_value = name + " tracker: " + util::to_string_with_precision(tracker->get());             // Make text for the tracker value
-    tracker_width = "  width: " + util::to_string_with_precision(tracker->distance_to_center_get());  // Make text for the distance to center
+    tracker_value = name + " tracker: " + ez::util::to_string_with_precision(tracker->get());             // Make text for the tracker value
+    tracker_width = "  width: " + ez::util::to_string_with_precision(tracker->distance_to_center_get());  // Make text for the distance to center
   }
   ez::screen_print(tracker_value + tracker_width, line);  // Print final tracker text
 }
@@ -171,9 +173,9 @@ void ez_screen_task() {
         // If we're on the first blank page...
         if (ez::as::page_blank_is_on(0)) {
           // Display X, Y, and Theta
-          ez::screen_print("x: " + util::to_string_with_precision(chassis.odom_x_get()) +
-                               "\ny: " + util::to_string_with_precision(chassis.odom_y_get()) +
-                               "\na: " + util::to_string_with_precision(chassis.odom_theta_get()),
+          ez::screen_print("x: " + ez::util::to_string_with_precision(chassis.odom_x_get()) +
+                               "\ny: " + ez::util::to_string_with_precision(chassis.odom_y_get()) +
+                               "\na: " + ez::util::to_string_with_precision(chassis.odom_theta_get()),
                            1);  // Don't override the top Page line
 
           // Display all trackers that are being used
@@ -259,8 +261,6 @@ void opcontrol() {
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-
-    // AI credit: lift and claw driver control added by Claude Opus 5.5 (PR #21).
     lift.opcontrol();  // R2/L2 one preset up/down, R1/L1 all the way up/down, UP/DOWN manual
     claw.opcontrol();  // B toggles open/closed
 
