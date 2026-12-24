@@ -1,5 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 in PR #21: the
-// motorized claw (ff21733), simplified to timed spins (8247d56)
+// Note: AI credit in part written by Claude Opus 5.5 in 
+// PR #21: the motorized claw (ff21733), simplified to timed spins (8247d56)
 
 #include "claw.hpp"
 

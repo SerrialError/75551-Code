@@ -1,3 +1,7 @@
+// Note: AI credit in part written by Claude Opus 5.5 in 
+// PR #21: the lift and claw objects (the port numbers are student-set)
+// PR #22 (EZ-Template 4.0.0-beta.7 upgrade): extern ez::Drive
+
 #pragma once
 
 #include "EZ-Template/api.hpp"
@@ -5,9 +9,7 @@
 #include "claw.hpp"
 #include "lift.hpp"
 
-extern Drive chassis;
-// AI credit: the lift and claw objects were added by Claude Opus 5.5 (PR #21);
-// the port numbers are student-set.
+extern ez::Drive chassis;
 inline Lift lift({11, -20}, pros::MotorGears::red);
 
 inline Claw claw(10, pros::MotorGears::green);

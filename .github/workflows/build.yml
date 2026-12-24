@@ -1,6 +1,5 @@
-# AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
-# this workflow was written by Claude Opus 5.5 (Anthropic) in T3 Code, Dec 2026
-# (commit b4d2c6a).
+# Note: AI credit in part written by Claude Opus 5.5 in 
+# b4d2c6a: this whole workflow
 
 name: Build
 

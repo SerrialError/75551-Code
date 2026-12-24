@@ -1,7 +1,6 @@
-// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
-// written by Claude Opus 5.5 (Anthropic) in T3 Code, Dec 2026, in PR #21
-// (94457ff, 49fb988, 1e832c6). Preset heights and limits are placeholders for
-// the team to set.
+// Note: AI credit in part written by Claude Opus 5.5 in 
+// PR #21: the PID lift (94457ff), preset-only controls (49fb988) and manual UP/DOWN control (1e832c6).
+// Preset heights and limits are placeholders for the team to set.
 
 #pragma once
 

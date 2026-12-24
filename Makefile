@@ -1,3 +1,6 @@
+# Note: AI credit in part written by Claude Opus 5.5 in 
+# PR #22 (EZ-Template 4.0.0-beta.7 upgrade): VERSION and TEMPLATE_FILES
+
 ################################################################################
 ######################### User configurable parameters #########################
 # filename extensions
@@ -27,7 +30,7 @@ EXCLUDE_COLD_LIBRARIES:=
 IS_LIBRARY:=0
 # TODO: CHANGE THIS!
 LIBNAME:=EZ-Template
-VERSION:=3.2.2
+VERSION:=4.0.0-beta.7
 # EXCLUDE_SRC_FROM_LIB= $(SRCDIR)/unpublishedfile.c
 # this line excludes opcontrol.c and similar files
 EXCLUDE_SRC_FROM_LIB+=$(foreach file, $(SRCDIR)/autons $(SRCDIR)/auton-examples $(SRCDIR)/main,$(foreach cext,$(CEXTS),$(file).$(cext)) $(foreach cxxext,$(CXXEXTS),$(file).$(cxxext)))
@@ -35,7 +38,7 @@ EXCLUDE_SRC_FROM_LIB+=$(foreach file, $(SRCDIR)/autons $(SRCDIR)/auton-examples 
 # files that get distributed to every user (beyond your source archive) - add
 # whatever files you want here. This line is configured to add all header files
 # that are in the the include directory get exported
-TEMPLATE_FILES=$(INCDIR)/EZ-Template/*.hpp $(INCDIR)/EZ-Template/drive/*.hpp
+TEMPLATE_FILES=$(INCDIR)/EZ-Template/*.hpp $(INCDIR)/EZ-Template/drive/*.hpp $(INCDIR)/EZ-Units/*.hpp
 
 .DEFAULT_GOAL=quick
 

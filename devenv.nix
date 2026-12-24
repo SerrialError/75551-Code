@@ -1,3 +1,7 @@
+# Note: AI credit in part written by Claude Opus 5.5 in 
+# b4d2c6a: the pinned gcc-arm-embedded toolchain
+# PR #21 (cadde1a): the scan-build package and the compile_commands.json warning
+
 { pkgs, lib, inputs, ... }:
 
 let
@@ -14,8 +18,6 @@ let
       --resource-dir='${lib.getLib pkgs.llvmPackages.clang-unwrapped}/lib/clang/${lib.versions.major pkgs.llvmPackages.clang-unwrapped.version}' \
       "$@"
   '';
-
-  # AI credit: scan-build package written by Claude Opus 5.5 in T3 Code (PR #21, cadde1a).
   # Needed by `pros build-compile-commands` (imports libscanbuild). Not in
   # nixpkgs; pinned to the version pros-cli's requirements.txt asks for.
   scan-build = pkgs.python3Packages.buildPythonPackage rec {
@@ -67,7 +69,6 @@ in
     pros-cli
     clangd-pros
     pkgs.gcc
-    # AI credit: toolchain pin added by Claude Opus 5.5 in T3 Code (b4d2c6a).
     # ARM cross toolchain, so CI and every dev shell build with the same
     # pinned compiler instead of whatever the host system provides.
     pkgs.gcc-arm-embedded
@@ -77,7 +78,6 @@ in
 
   enterShell = ''
     echo "PROS dev environment ready ($(pros --version 2>/dev/null || echo 'pros not found'))"
-    # AI credit: compile_commands.json warning by Claude Opus 5.5 in T3 Code (PR #21, cadde1a).
     # clangd can't resolve any includes without this (it's gitignored)
     if [ ! -f compile_commands.json ]; then
       echo "compile_commands.json missing, editor diagnostics will be broken. Generate it with:"
