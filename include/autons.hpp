@@ -1,6 +1,7 @@
 #pragma once
 
-// AI credit: the SKILLS_* constants were restored by Claude Opus 5.5 (PR #21, cadde1a).
+// Note: AI credit in part written by Opus 5.5 in 
+// PR #21, cadde1a
 const int SKILLS_DRIVE_SPEED = 75;
 const int SKILLS_TURN_SPEED = 65;
 const int DRIVE_SPEED = 92;
@@ -26,7 +27,6 @@ void measure_offsets();
 
 
 // custom autons
-// AI credit: these declarations were added by Claude Opus 5.5 (PR #21, cadde1a).
 void move_slight();
 void nothing();
 void toggle_manipulate();

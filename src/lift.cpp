@@ -1,6 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 (Anthropic) in 
-// PR #21: the PID lift (94457ff), preset-only controls (49fb988) and 
-// manual UP/DOWN control (1e832c6).
+// Note: AI credit in part written by Claude Opus 5.5 in 
+// PR #21: the PID lift (94457ff), preset-only controls (49fb988) and manual UP/DOWN control (1e832c6).
 
 #include "lift.hpp"
 
