@@ -1,9 +1,30 @@
-// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
-// written by Claude Opus 5.5 (Anthropic) in T3 Code, Dec 2026, and edited by a
-// student before it was committed (cadde1a, PR #21). move_slight() and nothing()
-// bring back the team's earlier autons; toggle_manipulate() is new.
-
 #include "main.h"
+
+/* rigid code gen jerryio: 
+path: `// ${name}
+
+${code}
+`
+forward: `chassis.pid_drive_set(${distance}_in, DRIVE_SPEED);
+chassis.pid_wait();`
+backward: `chassis.pid_drive_set(-${distance}_in, DRIVE_SPEED);
+chassis.pid_wait();`
+turnLeft: `chassis.pid_turn_relative_set(-${heading}_deg, TURN_SPEED);
+chassis.pid_wait();`
+turnRight: `chassis.pid_turn_relative_set(${heading}_deg, TURN_SPEED);
+chassis.pid_wait();`
+turnTo: `chassis.pid_turn_set(${heading}_deg, TURN_SPEED);
+chassis.pid_wait();`
+
+move to point code gen jerryio:
+path: `// ${name}
+
+chassis.pid_odom_set({
+${code}}, true);
+chassis.pid_wait();
+`
+moveToPoint: `  {{${x}_in, ${y}_in}, fwd, ${speed}},`
+*/
 
 void move_slight() {
   chassis.pid_drive_set(9.311_in, DRIVE_SPEED);
