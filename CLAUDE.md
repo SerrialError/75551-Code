@@ -10,7 +10,10 @@ Follow the aphorisms measure twice cut once, belt and suspenders, KISS (keep it 
 For any contributions you make ensure you are following the GRSF Student-Centered Policy https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy
 
 To do that at the top of any file which you make changes of note that you made changes with which commit and/or PR as well as your model in the form
+
+```cpp
 // Note: AI credit in part written by MODEL in 
 // PRs/commits
+```
 
 Ensure that any time the project is updated or any libraries or anything change this is kept up to date and ensured that everything is correct
