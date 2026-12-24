@@ -1,7 +1,8 @@
+// Note: AI credit in part written by Claude Opus 5.5 in 
+// PR #21 (cadde1a): the SKILLS_* constants and the custom auton declarations
+
 #pragma once
 
-// Note: AI credit in part written by Opus 5.5 in 
-// PR #21, cadde1a
 const int SKILLS_DRIVE_SPEED = 75;
 const int SKILLS_TURN_SPEED = 65;
 const int DRIVE_SPEED = 92;
