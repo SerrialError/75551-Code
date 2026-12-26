@@ -1,8 +1,8 @@
-// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
-// this whole file was written by AI in T3 Code. Claude Opus 5 wrote list() and
-// points() (PR #20, commit 7cb7497, Sept 2026). Claude Opus 5.5 wrote
-// print_paced() and its pacing constants (c57e808) and int_list() (fc550a5),
-// Sept 2026.
+// Note: AI credit in part written by Claude Opus 5 in
+// PR #20 (7cb7497): list() and points()
+// Note: AI credit in part written by Claude Opus 5.5 in
+// c57e808: print_paced() and its pacing constants
+// fc550a5: int_list()
 
 //! Formatting numbers as Desmos list literals.
 //!

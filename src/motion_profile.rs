@@ -1,9 +1,8 @@
-// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
-// this whole file was written by AI in T3 Code. Claude Opus 5 wrote follow(),
-// DriveSample, ProfileConfig, sample_at() and lerp() (PR #17, commit 28e2015),
-// plus follow_logged(), follow_with(), Measurement, desmos_blocks() and
-// accelerations() (PR #20, commit 7cb7497), Sept 2026. Claude Opus 5.5
-// switched the dump to paced printing (c57e808).
+// Note: AI credit in part written by Claude Opus 5 in
+// PR #17 (28e2015): follow(), DriveSample, ProfileConfig, sample_at() and lerp()
+// PR #20 (7cb7497): follow_logged(), follow_with(), Measurement, desmos_blocks() and accelerations()
+// Note: AI credit in part written by Claude Opus 5.5 in
+// c57e808: paced printing for the dump
 
 //! Replaying a pre-generated drive motion profile.
 //!

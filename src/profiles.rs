@@ -1,6 +1,5 @@
-// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
-// this whole file was written by Claude Opus 5 (Anthropic) in T3 Code,
-// Sept 2026, in PR #17 (commit 28e2015).
+// Note: AI credit in part written by Claude Opus 5 in
+// PR #17 (28e2015): this whole file
 
 //! Motion profiles generated offline by vmplib.
 //!

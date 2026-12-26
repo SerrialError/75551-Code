@@ -1,14 +1,12 @@
-// AI credit (GRSF Student-Centered Policy, outside code from a generative AI tool):
-// this whole file was written by AI in T3 Code.
-//  - Claude Opus 4.8: the original model, WheelVelocity, MotorGroupVelocity,
-//    VelocityDifferentialConfig, VelocityDifferential and side_voltage()
-//    (commit de883b6, Aug 2026), the feedback/feedforward renames and comment
-//    trimming (same commit), and the velocity-estimator wiring in new() and
-//    with_sources() (PR #16, 2a716b8).
-//  - Claude Opus 5: WheelSetpoint, TankVelocity, arcade_to_sides(), drive_sides()
-//    and the Arcade / TankVelocity impls (PR #17, 28e2015, Sept 2026).
-//  - Claude Opus 5.5: the update to evian's PidMode / AngularPid removal
-//    (f26469c, Nov 2026).
+// Note: AI credit in part written by Claude Opus 4.8 in
+// de883b6: the model, WheelVelocity, MotorGroupVelocity, VelocityDifferentialConfig,
+//   VelocityDifferential, side_voltage() and the feedback/feedforward renames
+// PR #16 (2a716b8): the velocity-estimator wiring in new() and with_sources()
+// Note: AI credit in part written by Claude Opus 5 in
+// PR #17 (28e2015): WheelSetpoint, TankVelocity, arcade_to_sides(), drive_sides()
+//   and the Arcade / TankVelocity impls
+// Note: AI credit in part written by Claude Opus 5.5 in
+// f26469c: the update to evian's PidMode / AngularPid removal
 
 //! A differential drivetrain model with a cascaded velocity controller.
 //!
