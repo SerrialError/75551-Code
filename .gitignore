@@ -11,3 +11,9 @@ devenv.local.yaml
 
 # Rust
 /target
+
+# PROS build output left over from switching off the main branch
+/.cache
+/.d
+/bin
+/compile_commands.json

@@ -15,6 +15,5 @@ To do that at the top of any file which you make changes of note that you made c
 ```
 
 You should only make this note in files that "matter" and represent code that will be used on the robot itself. For example something like devenv.nix or the CI workflow does not need AI attribution. Similarly this document: CLAUDE.md does not require attribution.
-This branch also keeps CREDITS.md, the Credit Summary the policy asks for. When AI-written robot code is added or removed, update it to match.
 
 Ensure that any time the project is updated or any libraries or anything change this is kept up to date and ensured that everything is correct
