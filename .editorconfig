@@ -1,6 +1,3 @@
-# Note: AI credit in part written by Claude Opus 5.5 in 
-# PR #21: this whole file
-
 # Neovim (and most editors) apply this automatically. Matches .clang-format.
 root = true
 

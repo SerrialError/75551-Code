@@ -1,6 +1,3 @@
-# Note: AI credit in part written by Claude Opus 5.5 in 
-# PR #22 (EZ-Template 4.0.0-beta.7 upgrade): VERSION and TEMPLATE_FILES
-
 ################################################################################
 ######################### User configurable parameters #########################
 # filename extensions

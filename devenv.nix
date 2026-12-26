@@ -1,7 +1,3 @@
-# Note: AI credit in part written by Claude Opus 5.5 in 
-# b4d2c6a: the pinned gcc-arm-embedded toolchain
-# PR #21 (cadde1a): the scan-build package and the compile_commands.json warning
-
 { pkgs, lib, inputs, ... }:
 
 let
