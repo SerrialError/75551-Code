@@ -1,5 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 in 
-// PR #22 (EZ-Template 4.0.0-beta.7 upgrade): removed okapi::literals
+// Note: AI credit in part written by Claude Opus 5.5 in
+// PR #22
 
 /**
  * \file main.h

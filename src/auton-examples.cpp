@@ -1,6 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 in 
-// PR #22 (EZ-Template 4.0.0-beta.7 upgrade): ez::fwd / ez::rev / ez::util::
-// names, and measure_offsets() swapped for the EZ-Template 4.0.0-beta.7 example version
+// Note: AI credit in part written by Claude Opus 5.5 in
+// PR #22
 
 #include "main.h"
 

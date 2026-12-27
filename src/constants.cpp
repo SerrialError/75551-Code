@@ -1,7 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 in 
-// PR #22 (EZ-Template 4.0.0-beta.7 upgrade): the IMU scaler conversion,
-// swing slew in degrees, the three stop-speed lines, and the v4 defaults for values
-// that were still on the 3.x defaults. PID gains and tuned exit conditions are student-set.
+// Note: AI credit in part written by Claude Opus 5.5 in
+// PR #22
 
 #include "main.h"
 

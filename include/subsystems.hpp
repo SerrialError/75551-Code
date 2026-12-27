@@ -1,6 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 in 
-// PR #21: the lift and claw objects (the port numbers are student-set)
-// PR #22 (EZ-Template 4.0.0-beta.7 upgrade): extern ez::Drive
+// Note: AI credit in part written by Claude Opus 5.5 in
+// PR #21, PR #22
 
 #pragma once
 

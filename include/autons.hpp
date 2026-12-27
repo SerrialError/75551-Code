@@ -1,5 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 in 
-// PR #21 (cadde1a): the SKILLS_* constants and the custom auton declarations
+// Note: AI credit in part written by Claude Opus 5.5 in
+// PR #21 (cadde1a)
 
 #pragma once
 

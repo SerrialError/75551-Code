@@ -1,6 +1,5 @@
-// Note: AI credit in part written by Claude Opus 5.5 in 
-// PR #21: the auton selector entries (cadde1a), lift and claw setup (94457ff, ff21733) and driver controls
-// PR #22 (EZ-Template 4.0.0-beta.7 upgrade): ez::util:: names and the Toggle Manipulate selector text
+// Note: AI credit in part written by Claude Opus 5.5 in
+// PR #21 (cadde1a, 94457ff, ff21733), PR #22
 
 #include "main.h"
 /////
