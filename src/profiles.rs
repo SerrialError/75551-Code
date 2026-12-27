@@ -1,5 +1,5 @@
 // Note: AI credit in part written by Claude Opus 5 in
-// PR #17 (28e2015): this whole file
+// PR #17 (28e2015)
 
 //! Motion profiles generated offline by vmplib.
 //!

@@ -14,6 +14,8 @@ To do that at the top of any file which you make changes of note that you made c
 // PRs/commits
 ```
 
+The note only needs to say that AI was used (the model and the PRs/commits). It does not need to describe how much of the file was changed or written by AI, or what parts. If more than one model was used, give each model its own note.
+
 You should only make this note in files that "matter" and represent code that will be used on the robot itself. For example something like devenv.nix or the CI workflow does not need AI attribution. Similarly this document: CLAUDE.md does not require attribution.
 
 Ensure that any time the project is updated or any libraries or anything change this is kept up to date and ensured that everything is correct

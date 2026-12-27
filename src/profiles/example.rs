@@ -1,5 +1,5 @@
 // Note: AI credit in part written by Claude Opus 5 in
-// PR #17 (28e2015): this placeholder profile. Real profiles come from vmplib.
+// PR #17 (28e2015)
 
 //! Placeholder motion profile, in the shape vmplib emits.
 //!

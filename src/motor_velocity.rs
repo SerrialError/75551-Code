@@ -1,7 +1,5 @@
 // Note: AI credit in part written by Claude Opus 4.8 in
-// PR #16 (2a716b8): the tracker
-// 30ea535: live_rpm_sum / wheel_omega_from_rpm moved here
-// A student removed the direction-probe code (fa6e26d).
+// PR #16 (2a716b8), 30ea535
 
 //! Background velocity tracking for a group of drive motors.
 //!

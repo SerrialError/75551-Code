@@ -1,17 +1,9 @@
 // Note: AI credit in part written by Claude Opus 4.8 in
-// de883b6: VelocityDifferential setup, MAX_LINEAR/ANGULAR_VELOCITY and velocity-based arcade teleop
-// 7899150: RUN_SYSID and the sysid wiring
-// PR #16 (2a716b8): module wiring, shared Rc<RefCell<..>> motor ownership, and the
-//   TODO notes and zeroed placeholder values in Robot and autonomous()
+// de883b6, 7899150, PR #16 (2a716b8)
 // Note: AI credit in part written by Claude Opus 5 in
-// PR #17 (28e2015): motion-profile replay in autonomous() and the teleop steer sign fix
-// PR #20 (7cb7497): LOG_PROFILE and follow_logged()
+// PR #17 (28e2015), PR #20 (7cb7497)
 // Note: AI credit in part written by Claude Opus 5.5 in
-// 0eb2975: sysid motor groups
-// 6d17072: RUN_SYSID docs
-// f26469c: PidMode::Velocity feedback
-// The base Robot / Compete / tracking setup, ports, gear ratio, wheel and
-// track-width constants are student-written.
+// 0eb2975, 6d17072, f26469c
 
 use std::{cell::RefCell, rc::Rc, time::Duration};
 

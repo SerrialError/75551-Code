@@ -1,15 +1,9 @@
 // Note: AI credit in part written by Claude Opus 4.8 in
-// 7899150: the staircase collector, SysIdConfig, Step, run_step() and Desmos output
-// 5591971: fwd/rev interleaving per level and the 1000 ms hold
-// PR #16 (2a716b8): raw vs. estimated omega
+// 7899150, 5591971, PR #16 (2a716b8)
 // Note: AI credit in part written by Claude Opus 5 in
-// PR #20 (7cb7497): moved formatting onto the shared desmos module
+// PR #20 (7cb7497)
 // Note: AI credit in part written by Claude Opus 5.5 in
-// 0eb2975: MotorGroup and collect() for any number of groups, desmos_blocks(),
-//   settled_omega(), estimated_omega(), set_all() and mean_raw_omega()
-// 0d62464: list-length headers
-// c57e808: paced dumps
-// 6d17072: the combined-list Desmos template
+// 0eb2975, 0d62464, c57e808, 6d17072
 
 //! On-robot system-identification data collector for motor feedforward
 //! constants (`Ks`, `Kv`, `Ka`).

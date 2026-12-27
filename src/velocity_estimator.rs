@@ -1,7 +1,7 @@
 // Note: AI credit in part written by Claude Opus 4.8 in
-// PR #16 (2a716b8): this whole file
+// PR #16 (2a716b8)
 // Note: AI credit in part written by Claude Opus 5.5 in
-// 6d17072: a few lines
+// 6d17072
 
 //! A sylib-style motor velocity estimator.
 //!

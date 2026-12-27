@@ -1,8 +1,7 @@
 // Note: AI credit in part written by Claude Opus 5 in
-// PR #17 (28e2015): follow(), DriveSample, ProfileConfig, sample_at() and lerp()
-// PR #20 (7cb7497): follow_logged(), follow_with(), Measurement, desmos_blocks() and accelerations()
+// PR #17 (28e2015), PR #20 (7cb7497)
 // Note: AI credit in part written by Claude Opus 5.5 in
-// c57e808: paced printing for the dump
+// c57e808
 
 //! Replaying a pre-generated drive motion profile.
 //!

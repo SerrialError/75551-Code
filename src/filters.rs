@@ -1,5 +1,5 @@
 // Note: AI credit in part written by Claude Opus 4.8 in
-// PR #16 (2a716b8): this whole file
+// PR #16 (2a716b8)
 
 //! Small, self-contained scalar filters used by the motor
 //! [`VelocityEstimator`](crate::velocity_estimator).

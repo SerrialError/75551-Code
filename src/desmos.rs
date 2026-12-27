@@ -1,8 +1,7 @@
 // Note: AI credit in part written by Claude Opus 5 in
-// PR #20 (7cb7497): list() and points()
+// PR #20 (7cb7497)
 // Note: AI credit in part written by Claude Opus 5.5 in
-// c57e808: print_paced() and its pacing constants
-// fc550a5: int_list()
+// c57e808, fc550a5
 
 //! Formatting numbers as Desmos list literals.
 //!

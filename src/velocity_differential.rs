@@ -1,12 +1,9 @@
 // Note: AI credit in part written by Claude Opus 4.8 in
-// de883b6: the model, WheelVelocity, MotorGroupVelocity, VelocityDifferentialConfig,
-//   VelocityDifferential, side_voltage() and the feedback/feedforward renames
-// PR #16 (2a716b8): the velocity-estimator wiring in new() and with_sources()
+// de883b6, PR #16 (2a716b8)
 // Note: AI credit in part written by Claude Opus 5 in
-// PR #17 (28e2015): WheelSetpoint, TankVelocity, arcade_to_sides(), drive_sides()
-//   and the Arcade / TankVelocity impls
+// PR #17 (28e2015)
 // Note: AI credit in part written by Claude Opus 5.5 in
-// f26469c: the update to evian's PidMode / AngularPid removal
+// f26469c
 
 //! A differential drivetrain model with a cascaded velocity controller.
 //!
