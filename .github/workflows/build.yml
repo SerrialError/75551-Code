@@ -32,8 +32,12 @@ jobs:
             extra-substituters = https://devenv.cachix.org https://nix-community.cachix.org
             extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
 
+      # Pinned nixpkgs commit (devenv 2.4.0, prebuilt on cache.nixos.org). Plain
+      # `nixpkgs#devenv` follows nixpkgs-unstable, which on 2026-12-26 had an
+      # uncached devenv whose Nix dependency failed to build, breaking CI.
+      # To update, pick a newer commit whose devenv is on cache.nixos.org.
       - name: Install devenv
-        run: nix profile install nixpkgs#devenv
+        run: nix profile install github:NixOS/nixpkgs/4c4ad63ea8bcc6e0ae6cc5186b624f60a6a00da9#devenv
 
       - name: Show toolchain
         run: devenv shell -- bash -c 'arm-none-eabi-gcc --version | head -1 && pros --version'
